@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}LTV Monitor{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="mb-0"><i class="bi bi-graph-up-arrow text-warning"></i> LTV Monitor</h2>
+    <small class="text-muted">Live gold price · daily breach detection</small>
+  </div>
+  <a href="{{ url_for('ltv_monitor') }}" class="btn btn-outline-warning">
+    <i class="bi bi-arrow-clockwise"></i> Refresh
+  </a>
+</div>
+
+<!-- Gold price + breach summary -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-4">
+    <div class="card border-0 shadow-sm bg-warning-subtle text-center py-3">
+      <i class="bi bi-graph-up text-warning fs-2"></i>
+      <div class="text-muted small mt-1">Gold Price (24K)</div>
+      <div class="fs-3 fw-bold text-warning">₹{{ gold_price | int }}/g</div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="card border-0 shadow-sm text-center py-3">
+      <i class="bi bi-bank text-success fs-2"></i>
+      <div class="text-muted small mt-1">Loans Monitored</div>
+      <div class="fs-3 fw-bold">{{ breach_data | length }}</div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="card border-0 shadow-sm {% if breaches > 0 %}bg-danger-subtle{% else %}bg-success-subtle{% endif %} text-center py-3">
+      <i class="bi bi-{% if breaches > 0 %}exclamation-triangle text-danger{% else %}shield-check text-success{% endif %} fs-2"></i>
+      <div class="text-muted small mt-1">LTV Breaches</div>
+      <div class="fs-3 fw-bold {% if breaches > 0 %}text-danger{% else %}text-success{% endif %}">{{ breaches }}</div>
+    </div>
+  </div>
+</div>
+
+{% if breaches > 0 %}
+<div class="alert alert-danger d-flex align-items-center gap-2 mb-4">
+  <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+  <div><strong>{{ breaches }} loan(s) have breached the LTV limit.</strong>
+  Contact borrowers to arrange partial repayment or additional gold pledge.</div>
+</div>
+{% endif %}
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-0">
+    {% if breach_data %}
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Loan ID</th><th>Borrower</th><th>Outstanding</th>
+            <th>Gold Value (today)</th><th>Current LTV</th><th>Limit</th>
+            <th>Shortfall</th><th>Status</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in breach_data %}
+          {% set loan = item.loan %}
+          <tr class="{% if item.breach %}table-danger{% endif %}">
+            <td class="fw-bold text-primary">GL{{ '%04d' % loan.id }}</td>
+            <td>
+              <div class="fw-semibold">{{ loan.application.borrower.name }}</div>
+              <small class="text-muted">{{ loan.application.borrower.phone }}</small>
+            </td>
+            <td class="fw-semibold">{{ loan.outstanding | inr }}</td>
+            <td>{{ item.gold_value | inr }}</td>
+            <td>
+              <span class="fw-bold {% if item.breach %}text-danger{% else %}text-success{% endif %}">
+                {{ item.current_ltv | pct }}
+              </span>
+            </td>
+            <td class="text-muted">{{ loan.sanctioned_ltv | pct }}</td>
+            <td>
+              {% if item.breach %}
+              <span class="text-danger fw-semibold">{{ item.shortfall | inr }}</span>
+              {% else %}—{% endif %}
+            </td>
+            <td>
+              {% if item.breach %}
+              <span class="badge bg-danger"><i class="bi bi-exclamation-triangle"></i> BREACH</span>
+              {% else %}
+              <span class="badge bg-success"><i class="bi bi-check"></i> OK</span>
+              {% endif %}
+            </td>
+            <td>
+              <a href="{{ url_for('loan_account', loan_id=loan.id) }}" class="btn btn-sm btn-outline-primary">View</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+      <i class="bi bi-bank fs-1 d-block mb-3"></i>
+      No active loans to monitor.
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}KYC — Application #{{ application.id }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="mb-4">
+      <h2><i class="bi bi-person-badge text-primary"></i> KYC Verification</h2>
+      <nav aria-label="breadcrumb"><ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('los_home') }}">LOS</a></li>
+        <li class="breadcrumb-item active">KYC — #{{ application.id }}</li>
+      </ol></nav>
+    </div>
+    <div class="step-bar mb-4">
+      <div class="step done"><span class="step-num">1</span><span>Application</span></div>
+      <div class="step-line active"></div>
+      <div class="step active"><span class="step-num">2</span><span>KYC</span></div>
+      <div class="step-line"></div>
+      <div class="step"><span class="step-num">3</span><span>Valuation</span></div>
+      <div class="step-line"></div>
+      <div class="step"><span class="step-num">4</span><span>Decision</span></div>
+      <div class="step-line"></div>
+      <div class="step"><span class="step-num">5</span><span>Disburse</span></div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-body bg-light rounded">
+        <div class="row">
+          <div class="col-6"><span class="text-muted small">Borrower</span><div class="fw-semibold">{{ application.borrower.name }}</div></div>
+          <div class="col-6"><span class="text-muted small">Phone</span><div class="fw-semibold">{{ application.borrower.phone }}</div></div>
+          <div class="col-6 mt-2"><span class="text-muted small">Loan Requested</span><div class="fw-semibold">{{ application.loan_requested | inr }}</div></div>
+          <div class="col-6 mt-2"><span class="text-muted small">Purpose</span><div class="fw-semibold">{{ application.loan_purpose }}</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h6 class="mb-0"><i class="bi bi-shield-check"></i> Step 2 — KYC Documents</h6>
+      </div>
+      <div class="card-body p-4">
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Aadhaar Number <span class="text-danger">*</span></label>
+            <input type="text" name="aadhaar" class="form-control" placeholder="12-digit Aadhaar number"
+                   value="{{ application.borrower.aadhaar or '' }}" maxlength="12" required>
+            <div class="form-text">Enter without spaces or dashes.</div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-semibold">PAN Number <span class="text-danger">*</span></label>
+            <input type="text" name="pan" class="form-control" placeholder="e.g. ABCDE1234F"
+                   value="{{ application.borrower.pan or '' }}" maxlength="10" style="text-transform:uppercase" required>
+          </div>
+          <div class="alert alert-info py-2">
+            <i class="bi bi-info-circle"></i>
+            In production, this step connects to UIDAI and NSDL APIs for real-time verification.
+          </div>
+          <div class="d-flex gap-2 mt-3">
+            <a href="{{ url_for('los_home') }}" class="btn btn-outline-secondary">Back</a>
+            <button type="submit" class="btn btn-primary flex-grow-1">
+              <i class="bi bi-arrow-right-circle"></i> Save KYC & Proceed to Gold Valuation
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

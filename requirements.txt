@@ -1,0 +1,6 @@
+flask
+flask-sqlalchemy
+requests
+python-dotenv
+google-generativeai
+reportlab

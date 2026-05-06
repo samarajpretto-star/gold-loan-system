@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}New Application — LOS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+
+    <div class="mb-4">
+      <h2><i class="bi bi-person-plus text-primary"></i> New Loan Application</h2>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+          <li class="breadcrumb-item"><a href="{{ url_for('los_home') }}">LOS</a></li>
+          <li class="breadcrumb-item active">New Application</li>
+        </ol>
+      </nav>
+    </div>
+
+    <!-- Step indicator -->
+    <div class="step-bar mb-4">
+      <div class="step active"><span class="step-num">1</span><span>Application</span></div>
+      <div class="step-line"></div>
+      <div class="step"><span class="step-num">2</span><span>KYC</span></div>
+      <div class="step-line"></div>
+      <div class="step"><span class="step-num">3</span><span>Valuation</span></div>
+      <div class="step-line"></div>
+      <div class="step"><span class="step-num">4</span><span>Decision</span></div>
+      <div class="step-line"></div>
+      <div class="step"><span class="step-num">5</span><span>Disburse</span></div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h6 class="mb-0"><i class="bi bi-person-fill"></i> Step 1 — Borrower Details</h6>
+      </div>
+      <div class="card-body p-4">
+        <form method="POST">
+
+          <h6 class="text-muted mb-3">Personal Information</h6>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+            <input type="text" name="name" class="form-control" placeholder="e.g. Rajesh Kumar" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Mobile Number <span class="text-danger">*</span></label>
+            <input type="tel" name="phone" class="form-control" placeholder="10-digit mobile number" required maxlength="10">
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Address</label>
+            <textarea name="address" class="form-control" rows="2" placeholder="Full residential address"></textarea>
+          </div>
+
+          <hr>
+          <h6 class="text-muted mb-3">Loan Details</h6>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Loan Purpose <span class="text-danger">*</span></label>
+            <select name="loan_purpose" class="form-select" required>
+              <option value="">— Select purpose —</option>
+              <option>Medical emergency</option>
+              <option>Business working capital</option>
+              <option>Education fees</option>
+              <option>Agricultural purpose</option>
+              <option>Home renovation</option>
+              <option>Personal / family needs</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Loan Amount Requested (₹) <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text">₹</span>
+              <input type="number" name="loan_requested" class="form-control" placeholder="e.g. 100000" min="1000" required>
+            </div>
+            <div class="form-text">Actual amount sanctioned will depend on gold valuation.</div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <a href="{{ url_for('los_home') }}" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary flex-grow-1">
+              <i class="bi bi-arrow-right-circle"></i> Save & Proceed to KYC
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

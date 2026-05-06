@@ -1,0 +1,177 @@
+/* ── Gold Loan System — Custom Styles ────────────────────────────── */
+
+/* Base */
+body {
+  background-color: #f8f9fb;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.9rem;
+}
+
+/* Navbar tweaks */
+.navbar-brand {
+  font-size: 1.1rem;
+  letter-spacing: 0.3px;
+}
+
+/* ── KPI Cards ────────────────────────────────────────────────────── */
+.kpi-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Step Progress Bar ────────────────────────────────────────────── */
+.step-bar {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.07);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  min-width: 52px;
+}
+
+.step > span {
+  font-size: 0.7rem;
+  margin-top: 4px;
+  color: #adb5bd;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.step .step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e9ecef;
+  color: #adb5bd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 2px solid #dee2e6;
+}
+
+/* Active step */
+.step.active .step-num {
+  background: #0d6efd;
+  color: #fff;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13,110,253,.2);
+}
+.step.active > span { color: #0d6efd; }
+
+/* Done step */
+.step.done .step-num {
+  background: #198754;
+  color: #fff;
+  border-color: #198754;
+}
+.step.done > span { color: #198754; }
+
+/* Step connector line */
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: #dee2e6;
+  margin: 0 4px;
+  margin-bottom: 18px;
+  min-width: 20px;
+}
+.step-line.active { background: #198754; }
+
+/* ── Tables ───────────────────────────────────────────────────────── */
+.table th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6c757d;
+}
+
+.fw-mono {
+  font-family: 'Courier New', monospace;
+}
+
+/* ── Cards ────────────────────────────────────────────────────────── */
+.card {
+  border-radius: 12px;
+}
+
+.card-header {
+  border-radius: 12px 12px 0 0 !important;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+
+/* ── Badges ───────────────────────────────────────────────────────── */
+.badge {
+  font-weight: 500;
+  padding: 0.4em 0.65em;
+}
+
+/* ── Forms ────────────────────────────────────────────────────────── */
+.form-label {
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+
+.form-control, .form-select {
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.form-control:focus, .form-select:focus {
+  box-shadow: 0 0 0 3px rgba(13,110,253,.15);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+/* ── Alerts ───────────────────────────────────────────────────────── */
+.alert {
+  border-radius: 10px;
+  border: none;
+}
+
+/* ── Scrollable table body ────────────────────────────────────────── */
+.table-scroll tbody {
+  display: block;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.table-scroll thead, .table-scroll tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* ── Status colours ───────────────────────────────────────────────── */
+.status-draft      { color: #6c757d; }
+.status-kyc_done   { color: #fd7e14; }
+.status-valued     { color: #0dcaf0; }
+.status-approved   { color: #0d6efd; }
+.status-declined   { color: #dc3545; }
+.status-disbursed  { color: #198754; }
+
+/* ── Responsive tweaks ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .step > span { display: none; }
+  .step-line { min-width: 10px; }
+  .kpi-icon { width: 44px; height: 44px; }
+}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Credit Decision — Application #{{ application.id }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="mb-4">
+      <h2><i class="bi bi-clipboard-check text-primary"></i> Credit Decision</h2>
+      <nav aria-label="breadcrumb"><ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('los_home') }}">LOS</a></li>
+        <li class="breadcrumb-item active">Decision — #{{ application.id }}</li>
+      </ol></nav>
+    </div>
+    <div class="step-bar mb-4">
+      <div class="step done"><span class="step-num">1</span><span>Application</span></div>
+      <div class="step-line active"></div>
+      <div class="step done"><span class="step-num">2</span><span>KYC</span></div>
+      <div class="step-line active"></div>
+      <div class="step done"><span class="step-num">3</span><span>Valuation</span></div>
+      <div class="step-line active"></div>
+      <div class="step active"><span class="step-num">4</span><span>Decision</span></div>
+      <div class="step-line"></div>
+      <div class="step"><span class="step-num">5</span><span>Disburse</span></div>
+    </div>
+
+    <!-- Summary -->
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-header bg-white"><h6 class="mb-0 fw-semibold">Application Summary</h6></div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-6"><span class="text-muted small">Borrower</span><div class="fw-semibold">{{ application.borrower.name }}</div></div>
+          <div class="col-6"><span class="text-muted small">Gold Weight</span><div class="fw-semibold">{{ application.gold_weight_grams }}g @ {{ application.gold_purity }}K</div></div>
+          <div class="col-6"><span class="text-muted small">Gold Value (today)</span><div class="fw-semibold text-success">{{ application.gold_value | inr }}</div></div>
+          <div class="col-6"><span class="text-muted small">Loan Requested</span><div class="fw-semibold">{{ application.loan_requested | inr }}</div></div>
+          <div class="col-6"><span class="text-muted small">Current LTV</span>
+            <div class="fw-semibold {% if result.current_ltv > 0.75 %}text-danger{% else %}text-success{% endif %}">
+              {{ result.current_ltv | pct }}
+            </div>
+          </div>
+          <div class="col-6"><span class="text-muted small">Max Eligible Loan</span><div class="fw-semibold text-primary">{{ result.max_loan | inr }}</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Decision result -->
+    <div class="card border-0 shadow-sm mb-3
+      {% if result.decision == 'approve' %}border-success{% elif result.decision == 'refer' %}border-warning{% else %}border-danger{% endif %}">
+      <div class="card-body text-center py-4">
+        {% if result.decision == 'approve' %}
+          <i class="bi bi-check-circle-fill text-success" style="font-size:3rem"></i>
+          <h4 class="text-success mt-2 mb-1">Recommended: Approve</h4>
+        {% elif result.decision == 'refer' %}
+          <i class="bi bi-exclamation-triangle-fill text-warning" style="font-size:3rem"></i>
+          <h4 class="text-warning mt-2 mb-1">Refer — LTV Exceeded</h4>
+        {% else %}
+          <i class="bi bi-x-circle-fill text-danger" style="font-size:3rem"></i>
+          <h4 class="text-danger mt-2 mb-1">Decline</h4>
+        {% endif %}
+        <p class="text-muted mb-0">{{ result.reason }}</p>
+        {% if result.decision == 'refer' %}
+        <div class="alert alert-warning mt-3 text-start">
+          <i class="bi bi-info-circle"></i>
+          Maximum eligible loan at 75% LTV is <strong>{{ result.max_loan | inr }}</strong>.
+          You can approve at this reduced amount or decline.
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Decision form -->
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white"><h6 class="mb-0 fw-semibold">Underwriter Decision</h6></div>
+      <div class="card-body">
+        <form method="POST">
+          <div class="d-flex gap-2">
+            <a href="{{ url_for('valuation', application_id=application.id) }}" class="btn btn-outline-secondary">Back</a>
+            <button type="submit" name="decision" value="approve" class="btn btn-success flex-grow-1">
+              <i class="bi bi-check-circle"></i> Approve & Proceed to Disbursement
+            </button>
+            <button type="submit" name="decision" value="decline" class="btn btn-outline-danger">
+              <i class="bi bi-x-circle"></i> Decline
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
